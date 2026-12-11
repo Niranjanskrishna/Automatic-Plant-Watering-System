@@ -107,6 +107,9 @@ The complete circuit diagram of the automatic plant watering system.
 
 The circuit simulation using Proteus.
 
+![View Proteus simulation file](simulation)
+
+
 ![Proteus Simulation](images/Automatic_plant_watering.SVG)
 
 ## 6. Hardware Implementation
