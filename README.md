@@ -42,6 +42,82 @@ The following block diagram illustrates the overall working of the automatic pla
 
 
 
+## 3. System Design
+
+The automatic plant watering system is designed using analog electronic components. It consists of several functional blocks, each responsible for a specific task.
+
+### 3.1 Zener Diode Reference Voltage Circuit
+
+A Zener diode-based voltage regulator is used to generate a stable reference voltage for the LM311 comparator. The output of this circuit is connected to the non-inverting (+) input of the comparator. This provides a fixed voltage level against which the soil moisture sensor voltage is compared.
+
+![Zener Diode Reference Voltage Circuit](images/2_zener_regulator.png)
+
+### 3.2 Soil Moisture Sensing and Voltage Divider
+
+A soil moisture sensor probe is used to monitor the moisture level of the soil. The resistance between the sensing tracks changes depending on the moisture level.
+
+A voltage-divider circuit converts this change in resistance into a corresponding voltage signal. A potentiometer is included in this circuit to adjust the voltage-divider output. This allows the soil moisture level at which watering starts to be adjusted.
+
+![Soil Moisture Sensor Voltage Divider](images/1_voltage_divider.png)
+
+### 3.3 Comparator Circuit
+
+The LM311 comparator receives the soil moisture sensor voltage at its inverting (−) input and the Zener-generated reference voltage at its non-inverting (+) input.
+
+When the voltage at the inverting input rises above the reference voltage at the non-inverting input, the comparator switches its output state. This change in output is used to trigger the NE555 timer circuit.
+
+### 3.4 Timer Circuit
+
+An NE555 timer configured in monostable mode controls the watering duration. When triggered by the comparator circuit, it produces an output pulse whose duration is determined by the timing components.
+
+![NE555 Timer Circuit](images/555_timer_block_diagram.png)
+
+### 3.5 Water Pump Driver
+
+A 2N2222A transistor is used as a switching element to control the DC water pump. It allows the timer circuit to switch the pump on and off automatically.
+
+![Transistor-Based Water Pump Driver](images/3_transistor_motor_driver.png)
+
+
+## 4. Components Used
+
+The following components are used in this project:
+
+- LM311 Comparator
+- NE555 Timer IC
+- 2N2222A NPN Transistor
+- Soil Moisture Sensor Probe
+- Potentiometer
+- Zener Diode
+- Resistors
+- Capacitors
+- 5V DC Water Pump
+- 9V DC Power Supply (Control Circuit)
+- 3.7V DC Power Supply (Water Pump)
+
+## 5. Circuit Design and Simulation
+
+### Circuit Diagram
+
+The complete circuit diagram of the automatic plant watering system.
+
+![Complete Circuit Diagram](images/plant_watering_circuit_diagram (1).png)
+
+### Proteus Simulation
+
+The circuit simulation using Proteus.
+
+![Proteus Simulation](images/Automatic_plant_watering.SVG)
+
+## 6. Hardware Implementation
+
+The automatic plant watering system was assembled using the components listed above. The following images show the completed hardware implementation.
+
+![circuit on breadboard](images/hardware.jpg)
+
+![hardware implementation](images/hardware implementation.png)
+
+
 ## 7. References and Credits
 
 This project was developed using the circuit design and explanation provided in the following article as a reference:
@@ -52,4 +128,4 @@ This project was developed using the circuit design and explanation provided in 
 
 The circuit was recreated based on the reference design. I used this project as a learning resource to understand the circuit operation and implement it through simulation and hardware.
 
-Credit for the original circuit design and reference material goes to the respective author and ElecCircuit.
+Credit for the original circuit design goes to the respective author and ElecCircuit.
