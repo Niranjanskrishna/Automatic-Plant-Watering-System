@@ -101,7 +101,7 @@ The following components are used in this project:
 
 The complete circuit diagram of the automatic plant watering system.
 
-![Complete Circuit Diagram](images/plant_watering_circuit_diagram (1).png)
+![Complete Circuit Diagram](images/plant_watering_circuit_diagram.png)
 
 ### Proteus Simulation
 
@@ -115,7 +115,7 @@ The automatic plant watering system was assembled using the components listed ab
 
 ![circuit on breadboard](images/hardware.jpg)
 
-![hardware implementation](images/hardware implementation.png)
+![hardware implementation](images/hardware_implementation.png)
 
 
 ## 7. References and Credits
